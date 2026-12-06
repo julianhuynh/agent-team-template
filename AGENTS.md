@@ -2,8 +2,8 @@
 
 <!-- FILL IN when creating a project from the template -->
 **Project:** _one sentence on what this builds_
-**Builder:** _Claude (event-triggered routine) | Codex (desktop app)_
-**Reviewer:** _Codex (GitHub auto-review) | Claude (event-triggered routine)_
+**Builder:** _Claude Sonnet (routines: `build` issue label + `changes-requested` PR label) | Codex (desktop app)_
+**Reviewer:** _Claude Opus (routine: `review-claude` PR label) | Codex (`review-codex` label, quota permitting)_
 **Decider:** Julian. Owns scope, priorities, disputed decisions and every merge.
 
 ## Ground rules
