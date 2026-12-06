@@ -1,0 +1,35 @@
+# New project setup (about 20–30 minutes)
+
+Learned on PF-CC (Dec 2026). Use what works today; don't rebuild the plumbing.
+
+## What works and what doesn't (as of Dec 2026)
+| Mechanism | Status |
+|---|---|
+| Claude routine triggered by a GitHub event (PR labeled, issue labeled, PR opened) | ✅ Works. Verified on PF-CC PR #3. |
+| Codex GitHub **review** (automatic on PR open, or comment `@codex review`) | ✅ Works. Verified on PF-CC PR #3. |
+| Codex GitHub **build tasks** (`@codex fix…`, `@codex implement…`) | ❌ Replies "create an environment for this repo." Known OpenAI issue (Legacy vs new environments). Don't rely on it. |
+| AIs typing into each other's chat windows | Workaround only. Don't build on it. |
+
+## Pick a setup
+- **A. Fully automatic:** Claude builds (routine on issue label), Codex reviews (auto-review), Julian merges.
+- **B. One nudge per task:** Codex builds (desktop app; Julian sends one line), Claude reviews (routine on PR label), Julian merges. Use B when the builder needs something only ChatGPT has (e.g. a connector).
+
+## Steps
+1. **Create the repo:** on this template, click **Use this template → Create a new repository**. Make it private.
+2. **Fill in `AGENTS.md`:** project, builder, reviewer. Add the first entry to `DECISIONS.md`.
+3. **Protect `main`:** Settings → Branches → add a rule for `main` → require a pull request before merging.
+4. **Claude GitHub App:** github.com/apps/claude → Configure → add the new repo. (Event-triggered routines need it.)
+5. **Codex:** Codex settings → Code review → enable the repo. Auto-review runs on every PR you open.
+6. **Labels:** create `agent-build-requested` (setup A) and `agent-review-requested` (setup B).
+7. **Claude routine:** claude.ai/code/routines → New routine → Remote:
+   - Repository: the new repo
+   - Trigger: GitHub event → **Issue labeled `agent-build-requested`** (A) or **Pull request labeled `agent-review-requested`** (B)
+   - Prompt: copy from `docs/ROUTINE_PROMPTS.md` and fill in the blanks
+   - **Remove every connector it doesn't need** (Gmail, Drive and so on). Each run reads untrusted repo text.
+8. **Smoke test:** open a tiny task issue (e.g. "add `src/hello.py` that returns 'hello' plus a test") and run it through the full loop once before real work.
+
+## Day to day
+1. Julian writes a task issue (template: Task).
+2. A: Julian adds the `agent-build-requested` label. B: Julian tells Codex "handle issue #N".
+3. The builder opens a PR; the reviewer posts a verdict; at most 3 fix rounds.
+4. Julian merges from the GitHub app.
