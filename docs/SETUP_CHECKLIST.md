@@ -8,6 +8,7 @@ Learned on PF-CC (Dec 2026). Use what works today; don't rebuild the plumbing.
 | Claude routine triggered by a GitHub event (PR labeled, issue labeled, PR opened) | ✅ Works. Verified on PF-CC PR #3. |
 | Codex GitHub **review** (automatic on PR open, or comment `@codex review`) | ✅ Works. Verified on PF-CC PR #3. |
 | Codex GitHub **build tasks** (`@codex fix…`, `@codex implement…`) | ❌ Replies "create an environment for this repo." Known OpenAI issue (Legacy vs new environments). Don't rely on it. |
+| Claude builder routine → posts `@codex review` → Codex responds | ✅ Wiring verified (agent-sandbox PR #2, Dec 6 2026). Codex review is **rate-limited by your ChatGPT plan**; when the limit is hit it replies with a usage-limit message instead of a review. |
 | AIs typing into each other's chat windows | Workaround only. Don't build on it. |
 
 ## Pick a setup
@@ -25,6 +26,7 @@ Learned on PF-CC (Dec 2026). Use what works today; don't rebuild the plumbing.
    - Repository: the new repo
    - Trigger: GitHub event → **Issue labeled `agent-build-requested`** (A) or **Pull request labeled `agent-review-requested`** (B)
    - Prompt: copy from `docs/ROUTINE_PROMPTS.md` and fill in the blanks
+   - In the prompt, only the exact review-request line may contain the @-mention; any other `@codex` text (even in backticks) triggers extra runs and uses up the limit.
    - **Remove every connector it doesn't need** (Gmail, Drive and so on). Each run reads untrusted repo text.
 8. **Smoke test:** open a tiny task issue (e.g. "add `src/hello.py` that returns 'hello' plus a test") and run it through the full loop once before real work.
 

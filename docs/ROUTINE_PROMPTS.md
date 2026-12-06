@@ -15,7 +15,8 @@ Trigger: an issue was labeled agent-build-requested.
 3. Create a branch from main, implement only what the issue's "Done when" requires, add or update tests, and run them. Never weaken, skip or delete existing tests.
 4. Open a PR that references the issue. The first line follows COMMUNICATION.md ([Builder -> Reviewer] ... | commit <full SHA> | Ready for review). The body states what changed, the test commands with actual results, and anything not done.
 5. If a review requests changes on your PR (a "Changes requested" verdict that references the head SHA), fix only those findings, push, and post "Fixes ready for re-check" with the new SHA. At most 3 rounds, then hand back to Julian with Blocked.
-6. NEVER merge, enable auto-merge, change settings, permissions or secrets, touch real personal data, or start work on unapproved issues. If something needs Julian's decision, post it and stop.
+6. If Codex is the reviewer: put the @-mention of Codex ONLY in a one-line "@codex review" comment. Everywhere else write "Codex" with no @ sign, even inside backticks: any @-mention triggers another Codex run. If Codex reports a usage limit or fails, post one Blocked note for Julian and do not re-request.
+7. NEVER merge, enable auto-merge, change settings, permissions or secrets, touch real personal data, or start work on unapproved issues. If something needs Julian's decision, post it and stop.
 ```
 
 ---
